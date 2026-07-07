@@ -1,7 +1,10 @@
 terraform {
     required_version = ">=0.12"
-    
-    required_providers {
 
+    required_providers {
+        random = {
+            source = "value"
+            version = "value"
+        }
     }
 }
