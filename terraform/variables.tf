@@ -6,7 +6,7 @@ variable "prefix" {
 
 variable "resource_location" {
     type        = string
-    default     = "germanywestcentral"
+    default     = "spaincentral"
     description = "Location of the resources"
 }
 

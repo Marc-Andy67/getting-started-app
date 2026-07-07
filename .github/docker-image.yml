@@ -1,0 +1,32 @@
+name: Deploy to Azure VM
+
+on:
+  workflow_run:
+    workflows: ["Build and Push Docker Image to github Container Registry"]
+    types:
+      - completed
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Azure CLI
+        uses: azure/setup-azure@v3
+        with:
+          version: latest
+
+      - name: Login to Azure
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy to Azure VM
+        run: |
+          az vm run-command invoke \
+            --command-id RunShellScript \
+            --name my-terraform-vm \
+            --resource-group my-terraform-rg \
+            --scripts "docker pull ghcr.io/marc-andy67/mon-image:latest && docker stop app || true && docker rm app || true && docker run -d --name app -p 3000:3000 ghcr.io/marc-andy67/mon-image:latest"
