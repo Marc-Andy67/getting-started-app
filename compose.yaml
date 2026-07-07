@@ -1,6 +1,6 @@
 services:
   app:
-    image: getting-started
+    image: ghcr.io/marc-andy67/mon-image:latest
     restart: always #unless-stopped
     container_name: app
     build:
