@@ -3,7 +3,7 @@ terraform {
 
     required_providers {
         random = {
-            source = "value"
+            source = "hashicorp/random"
             version = "~> 3.0"
         }
         azurerm = {
