@@ -8,7 +8,7 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    env:
+    env :
       SQLITE_DB_LOCATION: /tmp/todos/todo.db
     steps:
     - uses: actions/checkout@v4
@@ -20,8 +20,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      # Le "|| true" permet d'ignorer l'erreur si Playwright ne trouve rien
-      run: npx playwright test || echo "Aucun test trouvé, on passe la suite !"
+      run: npx playwright test
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
