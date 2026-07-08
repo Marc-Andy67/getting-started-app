@@ -5,6 +5,7 @@ metadata:
   namespace: todo-app
 spec:
   serviceName: mysql
+  replicas: 1
   selector:
     matchLabels:
       app: mysql
