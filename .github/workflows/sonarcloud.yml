@@ -14,15 +14,18 @@ jobs:
   analysis:
     name: SonarCloud analysis
     runs-on: ubuntu-latest
-    # On ajoute cette ligne pour sauter complètement le job pour l'instant
-    if: false 
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 0
+
       - name: Analyze with SonarCloud
-        uses: SonarSource/sonarqube-scan-action@v5.0.0
+        uses: SonarSource/sonarqube-scan-action@713881670b6b3676cda39549040e2d88c70d582e # v8.2.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=Marc-Andy67_getting-started-app
+            -Dsonar.organization=marc-andy67
